@@ -231,8 +231,8 @@ if stage == "0":
     except Exception as e:
         log("FAIL", f"Git check failed: {e}", "")
 
-    check_url("https://pypi.org",          "PyPI (for pip installs)")
-    check_url("https://api.anthropic.com", "Claude API")
+    check_url("https://pypi.org", "PyPI (for pip installs)")
+    check_url("https://www.google.com", "Internet connectivity")
     summary("Stage 0")
 
 # ════════════════════════════════════════════════════════════════
@@ -386,21 +386,38 @@ elif stage == "4":
     print(f"{BOLD}Checking: Ready for Stage 4 — Socratic + Quizzes + Fact-Check{RESET}\n")
     check_file("stage3_local_qa.py", "stage3_local_qa.py (Stage 3 must be done first)")
     check_lib("anthropic", "anthropic")
-    check_url("https://api.anthropic.com", "Claude API")
 
     try:
         key_found = False
+        api_key = ""
         for fname in [".env", "config.py"]:
             fpath = os.path.join(base_dir, fname)
             if os.path.exists(fpath):
                 content = open(fpath, encoding="utf-8", errors="ignore").read()
                 if "sk-ant-" in content:
                     key_found = True
+                    for line in content.splitlines():
+                        if "sk-ant-" in line:
+                            start = line.index("sk-ant-")
+                            api_key = line[start:].strip().strip('"').strip("'")
+                            break
         log("PASS" if key_found else "FAIL",
             "Claude API key configured",
             "" if key_found else "Add your key to config.py or .env")
     except Exception as e:
         log("FAIL", f"API key check failed: {e}", "")
+
+    try:
+        import anthropic as _ant
+        _client = _ant.Anthropic(api_key=api_key)
+        _client.messages.create(
+            model="claude-haiku-4-5-20251001",
+            max_tokens=1,
+            messages=[{"role": "user", "content": "hi"}]
+        )
+        log("PASS", "Claude API reachable and key valid")
+    except Exception as e:
+        log("FAIL", "Cannot reach Claude API", f"{str(e)[:100]}")
 
     try:
         ok, out = shell("ollama list")

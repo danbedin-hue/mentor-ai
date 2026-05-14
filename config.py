@@ -11,7 +11,7 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 # ── Models ────────────────────────────────────────────────────────────────────
 OLLAMA_MODEL  = "mistral"           # Local LLM — free, runs on RTX 3080
 EMBED_MODEL   = "nomic-embed-text"  # Local embeddings — free, runs on RTX 3080
-CLAUDE_MODEL  = "claude-sonnet-4-20250514"  # Claude API — used only for fact-check + quiz verify
+CLAUDE_MODEL  = "claude-sonnet-4-6"  # Claude API — used only for fact-check + quiz verify
 
 # ── Chunking ──────────────────────────────────────────────────────────────────
 CHUNK_SIZE    = 500   # words per chunk

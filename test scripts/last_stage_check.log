@@ -1,13 +1,12 @@
 MENTOR AI — STAGE READINESS CHECK
-Stage  : Stage 3
-Run at : 2026-05-14 18:36:59.909688
+Stage  : Stage 4
+Run at : 2026-05-14 18:56:33.437570
 
-[PASS] chromadb installed
-[PASS] ollama installed
-[PASS] Ollama is running
-[PASS] Model: mistral (7B)
-[PASS] Model: nomic-embed-text
-[PASS] Database exists and has content
+[PASS] File exists: stage3_local_qa.py (Stage 3 must be done first)
+[PASS] anthropic installed
+[PASS] Claude API key configured
+[PASS] Claude API reachable and key valid
+[PASS] Mistral model ready
 
 ==================================================
-FINAL: PASS=6  FAIL=0  WARN=0
+FINAL: PASS=5  FAIL=0  WARN=0
