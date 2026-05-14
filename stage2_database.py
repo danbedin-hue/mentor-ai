@@ -25,6 +25,7 @@ import time
 import threading
 import datetime
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from tqdm import tqdm
 
@@ -185,42 +186,62 @@ def chunk_transcript(text, metadata_base):
 
 
 def add_chunks_to_chromadb(client, chunked_data, embeddings_model):
-    """Add chunks with embeddings to ChromaDB using batch embedding for GPU optimization."""
+    """Add chunks with embeddings to ChromaDB using batch embedding + parallel processing for GPU optimization."""
     if not chunked_data:
         return 0
 
     collection = client.get_or_create_collection('transcripts')
 
+    BATCH_SIZE = 64
+    MAX_WORKERS = 12
+    total_batches = (len(chunked_data) + BATCH_SIZE - 1) // BATCH_SIZE
+
+    def embed_batch(batch_idx):
+        """Embed a single batch. Returns (embeddings, chunk_data, batch_start, batch_end)."""
+        batch_end = min(batch_idx + BATCH_SIZE, len(chunked_data))
+        batch_chunk_data = chunked_data[batch_idx:batch_end]
+        batch_texts = [chunk_text for chunk_text, _ in batch_chunk_data]
+
+        try:
+            batch_start_time = time.time()
+            batch_embeddings = embeddings_model.embed_documents(batch_texts)
+            elapsed = time.time() - batch_start_time
+            chunks_per_sec = len(batch_texts) / elapsed if elapsed > 0 else 0
+            print(f'  ⏱️  Batch {len(batch_texts)} chunks: {elapsed:.2f}s ({chunks_per_sec:.1f} chunks/sec)', flush=True)
+            return batch_embeddings, batch_chunk_data, batch_idx, batch_end
+        except Exception as e:
+            log(f'    ⚠️  Batch embedding failed: {e}', error=True)
+            return None, None, batch_idx, batch_end
+
     ids = []
     documents = []
     metadatas = []
     embeddings_list = []
+    processed_batches = 0
 
-    BATCH_SIZE = 32
-    total_batches = (len(chunked_data) + BATCH_SIZE - 1) // BATCH_SIZE
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {}
+        for batch_idx in range(0, len(chunked_data), BATCH_SIZE):
+            future = executor.submit(embed_batch, batch_idx)
+            futures[future] = batch_idx
 
-    for batch_idx in range(0, len(chunked_data), BATCH_SIZE):
-        batch_end = min(batch_idx + BATCH_SIZE, len(chunked_data))
-        batch_chunk_data = chunked_data[batch_idx:batch_end]
+        for future in as_completed(futures):
+            batch_embeddings, batch_chunk_data, batch_idx, batch_end = future.result()
 
-        batch_texts = [chunk_text for chunk_text, _ in batch_chunk_data]
+            if batch_embeddings is None:
+                processed_batches += 1
+                continue
 
-        try:
-            batch_embeddings = embeddings_model.embed_documents(batch_texts)
-        except Exception as e:
-            log(f'    ⚠️  Batch embedding failed for batch {batch_idx//BATCH_SIZE + 1}: {e}', error=True)
-            continue
+            for j, (chunk_text, metadata) in enumerate(batch_chunk_data):
+                chunk_id = f"{metadata['video_id']}_chunk_{metadata['chunk_index']}"
+                ids.append(chunk_id)
+                documents.append(chunk_text)
+                metadatas.append(metadata)
+                embeddings_list.append(batch_embeddings[j])
 
-        for j, (chunk_text, metadata) in enumerate(batch_chunk_data):
-            chunk_id = f"{metadata['video_id']}_chunk_{metadata['chunk_index']}"
-            ids.append(chunk_id)
-            documents.append(chunk_text)
-            metadatas.append(metadata)
-            embeddings_list.append(batch_embeddings[j])
-
-        batch_num = (batch_idx // BATCH_SIZE) + 1
-        progress = batch_end
-        print(f'  ⏳ Embedded {progress}/{len(chunked_data)} chunks (batch {batch_num}/{total_batches})', flush=True)
+            processed_batches += 1
+            progress = batch_end
+            print(f'  ⏳ Embedded {progress}/{len(chunked_data)} chunks ({processed_batches}/{total_batches})', flush=True)
 
     if ids:
         collection.add(
