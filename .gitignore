@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment / secrets
+.env
+*.env
+
+# Large generated data (do not commit contents, but keep folder markers)
+database/*
+!database/.gitkeep
+transcripts/*
+!transcripts/.gitkeep
+logs/*
+!logs/.gitkeep
+!logs/errors
+!logs/updater
+logs/errors/*
+!logs/errors/.gitkeep
+logs/updater/*
+!logs/updater/.gitkeep
+
+# OS junk
+.DS_Store
+Thumbs.db

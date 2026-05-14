@@ -1,0 +1,28 @@
+# YouTube scraping
+yt-dlp
+youtube-transcript-api
+
+# HTTP requests (SponsorBlock API)
+requests
+
+# Progress bars
+tqdm
+
+# Vector database
+chromadb
+
+# AI orchestration
+langchain
+langchain-community
+
+# Local LLM (Ollama client)
+ollama
+
+# Claude API
+anthropic
+
+# Web UI
+streamlit
+
+# Environment variables / secrets
+python-dotenv
