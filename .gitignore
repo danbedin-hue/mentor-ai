@@ -7,6 +7,8 @@ __pycache__/
 # Environment / secrets
 .env
 *.env
+cookies.txt
+API KEY.txt
 
 # Large generated data (do not commit contents, but keep folder markers)
 database/*
@@ -21,6 +23,10 @@ logs/errors/*
 !logs/errors/.gitkeep
 logs/updater/*
 !logs/updater/.gitkeep
+
+# Runtime and session data
+var/
+.claude/
 
 # OS junk
 .DS_Store

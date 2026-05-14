@@ -1,0 +1,17 @@
+MENTOR AI — STAGE READINESS CHECK
+Stage  : Stage 1
+Run at : 2026-05-14 14:22:53.530607
+
+[PASS] yt-dlp installed
+[PASS] youtube-transcript-api installed
+[PASS] tqdm installed
+[PASS] requests installed
+[PASS] Reachable: YouTube
+[PASS] Reachable: SponsorBlock API
+[PASS] Folder exists: /transcripts/
+[PASS] Folder exists: /logs/
+[PASS] Folder exists: /logs/errors/
+[PASS] File exists: config.py
+
+==================================================
+FINAL: PASS=10  FAIL=0  WARN=0

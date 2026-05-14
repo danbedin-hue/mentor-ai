@@ -1,0 +1,83 @@
+MENTOR AI SYSTEM CHECK
+Run at : 2026-05-14 14:03:47.353976
+Python : 3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]
+
+
+============================================================
+  1 / 8  -  PYTHON VERSION
+============================================================
+[PASS] Python version OK  (Python 3.14.4)
+
+============================================================
+  2 / 8  -  REQUIRED PYTHON LIBRARIES
+============================================================
+[PASS] yt-dlp installed
+[PASS] youtube-transcript-api installed
+[PASS] chromadb installed
+[PASS] tqdm installed
+[PASS] requests installed
+[PASS] anthropic installed
+[PASS] streamlit installed
+[PASS] langchain installed
+[PASS] langchain-community installed
+[PASS] ollama installed
+[PASS] python-dotenv installed
+[PASS] schedule installed
+
+============================================================
+  3 / 8  -  OLLAMA + AI MODELS
+============================================================
+[PASS] Ollama installed  (ollama version is 0.23.3)
+[PASS] Model ready: mistral
+[PASS] Model ready: nomic-embed-text
+
+============================================================
+  4 / 8  -  CLAUDE API KEY
+============================================================
+[INFO] Claude API key not set up yet
+       -> This is normal before Stage 0. Claude Code will create config.py for you.
+
+============================================================
+  5 / 8  -  INTERNET CONNECTIVITY
+============================================================
+[PASS] Reachable: YouTube
+[PASS] Reachable: SponsorBlock API
+[PASS] Reachable: Claude API endpoint  (server responded with HTTP 404 — that's fine)
+[PASS] Reachable: PyPI (pip installs)
+
+============================================================
+  6 / 8  -  FOLDER STRUCTURE
+============================================================
+[INFO] Folder not created yet: /transcripts/
+       -> Will be created automatically when Stage 0 runs
+[INFO] Folder not created yet: /database/
+       -> Will be created automatically when Stage 0 runs
+[INFO] Folder not created yet: /logs/
+       -> Will be created automatically when Stage 0 runs
+[INFO] Folder not created yet: /logs\errors/
+       -> Will be created automatically when Stage 0 runs
+[INFO] Folder not created yet: /logs\updater/
+       -> Will be created automatically when Stage 0 runs
+[PASS] File exists: PROJECT_BRIEF.md  (Project brief)
+[INFO] Not created yet: config.py  (Config / settings file)
+       -> Created automatically during Stage 0 - nothing to do now
+[INFO] Not created yet: requirements.txt  (Library list)
+       -> Created automatically during Stage 0 - nothing to do now
+[INFO] channel_registry.json not created yet
+       -> Created automatically when you run stage1_scraper.py for the first time
+
+============================================================
+  7 / 8  -  GIT
+============================================================
+[PASS] Git installed  (git version 2.54.0.windows.1)
+[INFO] Git not initialized yet in this folder
+       -> Claude Code will run 'git init' during Stage 0 - nothing to do now
+
+============================================================
+  8 / 8  -  WINDOWS TASK SCHEDULER  (Auto-Updater)
+============================================================
+[INFO] Auto-update task not set up yet
+       -> Configured automatically in Stage 1.5 - nothing to do right now
+
+============================================================
+FINAL: PASS=22  FAIL=0  WARN=0
