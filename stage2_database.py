@@ -30,13 +30,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from tqdm import tqdm
 
 try:
-    from langchain.text_splitter import RecursiveCharacterTextSplitter
-    from langchain.embeddings import OllamaEmbeddings
-    from langchain.vectorstores import Chroma
-except ImportError:
     from langchain_text_splitters import RecursiveCharacterTextSplitter
-    from langchain_community.embeddings import OllamaEmbeddings
-    from langchain_community.vectorstores import Chroma
+except ImportError:
+    from langchain.text_splitter import RecursiveCharacterTextSplitter
+
+from langchain_ollama import OllamaEmbeddings
 
 import chromadb
 
@@ -47,8 +45,8 @@ LOGS_DIR        = BASE_DIR / 'logs'
 ERRORS_DIR      = LOGS_DIR / 'errors'
 DATABASE_DIR    = BASE_DIR / 'database'
 
-CHUNK_SIZE      = 500
-CHUNK_OVERLAP   = 50
+CHUNK_SIZE      = 1500
+CHUNK_OVERLAP   = 150
 EMBED_MODEL     = 'nomic-embed-text'
 HEARTBEAT_INTERVAL = 10
 TOTAL_STEPS     = 5
