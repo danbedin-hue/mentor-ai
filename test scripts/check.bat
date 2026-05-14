@@ -1,4 +1,4 @@
 @echo off
 cd tests
-python check_stage.py 1
+python check_stage.py 3
 pause
